@@ -1,0 +1,14 @@
+CXX ?= g++
+CXXFLAGS ?= -std=c++17 -O2 -g -Wall -Wextra -I../include
+LIBSRC := $(wildcard ../src/core/*.cpp) $(wildcard ../src/compose/*.cpp) $(wildcard ../src/fx/*.cpp) $(wildcard ../src/perform/*.cpp) $(wildcard ../src/plugins/*.cpp) $(wildcard ../src/plugins/*/*.cpp)
+OBJ := $(patsubst ../src/%.cpp,obj/%.o,$(LIBSRC))
+TOOLS := plugin_smoke sf2tool voice_check pmg_dsp fx_check perform_check pmg_idioms
+all: $(TOOLS)
+obj/%.o: ../src/%.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) -MMD -c $< -o $@
+libpmgdsp.a: $(OBJ)
+	ar rcs $@ $^
+$(TOOLS): %: ../tools/%.cpp libpmgdsp.a
+	$(CXX) $(CXXFLAGS) $< libpmgdsp.a -o $@ -lpthread
+-include $(OBJ:.o=.d)

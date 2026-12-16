@@ -1,0 +1,54 @@
+{
+  "schema": "pmg.generation_algorithm/1",
+  "purpose": "Machine-readable description of HOW ProMuGen turns (genre, seed, overrides) into music and WHICH data each step needs. Executed by engines/include/PMG/pmg_generation_spec.hpp (plan) and pmg_sheet_music.hpp (notes). Data is produced by tools/pmg_spec_compiler.py from theory_data.",
+  "determinism": {
+    "rule": "Every decision draws from its own RNG stream = splitmix64(seed XOR hash(axis_name)). Same inputs => identical output; changing the seed re-draws every axis independently; adding a new axis never shifts existing ones.",
+    "seed_source": "--seed=N from the caller; if absent the dispatcher generates one and prints it so the result can be reproduced."
+  },
+  "inputs": {
+    "genre":     {"from": "CLI positional[1]", "resolution": "index.json aliases -> genres/<genre>.json -> strip trailing _token until found -> index.default_genre -> built-in"},
+    "seed":      {"from": "--seed"},
+    "overrides": {"key": "CLI key or --key", "scale": "CLI scale or --scale", "bpm": "CLI bpm or --bpm", "bars": "CLI bars or --bars", "ai_weight": "--ai-weight (maestro 1.0, hybrid 0.5, default 0.35)"}
+  },
+  "data_sources": {
+    "genres/<genre>.json":          "tempo range, swing range, weighted scales, weighted progressions (roman numerals compiled to {root semitones, quality}), section_progressions, section_forms, harmonic_rhythm, drum grids, bass/comp/arp/melody pattern pools, GM patches",
+    "theory/scales.json":           "scale name -> semitone intervals (compiled from Knowledge/scales.json)",
+    "theory/chord_qualities.json":  "chord quality -> intervals (compiled from Knowledge/chords.json)",
+    "index.json":                   "genre list, alias map, source file fingerprints, compiler warnings"
+  },
+  "pipeline": [
+    {"step": 1, "name": "key",       "axis": "key",            "needs": [],                         "rule": "override else uniform over 12 pitch classes"},
+    {"step": 2, "name": "scale",     "axis": "scale",          "needs": ["scales"],                 "rule": "override else weighted pick from spec.scales"},
+    {"step": 3, "name": "tempo",     "axis": "tempo",          "needs": ["tempo"],                  "rule": "override else uniform integer in [tempo.min, tempo.max]"},
+    {"step": 4, "name": "swing",     "axis": "swing",          "needs": ["swing"],                  "rule": "uniform in [swing.min, swing.max]"},
+    {"step": 5, "name": "form",      "axis": "form",           "needs": ["section_forms"],          "rule": "weighted pick; bars distributed by relative size (largest remainder, >=1 bar each); if bars < sections drop outro, intro, bridge, pre_chorus first"},
+    {"step": 6, "name": "energy",    "axis": "energy:<i>",     "needs": ["section_forms[].energy"], "rule": "template energy +/- 0.06 per section instance"},
+    {"step": 7, "name": "progression","axis": "prog:<section>","needs": ["progressions", "section_progressions"], "rule": "filter by mode (minor-family scale -> minor progressions); weighted pick; 50% use section_progressions[section] when compatible; repeated sections reuse the same progression"},
+    {"step": 8, "name": "harmonic_rhythm", "axis": "hrhythm:<section>", "needs": ["harmonic_rhythm"], "rule": "weighted beats-per-chord in {1,2,4,8}; chord index = (beat_in_section / bpc) mod len"},
+    {"step": 9, "name": "chord_color","axis": "color:<section>","needs": ["theory/chord_qualities"], "rule": "for jazz/soul/rnb/neo/gospel/smooth/lofi genres, triads upgrade to 7ths with p=0.55 (V -> dominant7)"},
+    {"step": 10,"name": "pattern_choice","axis": "drums|bass|comp|arp:<section>", "needs": ["drums.patterns","bass.patterns","comp.rhythms","arp.shapes"], "rule": "per section; bass/comp restricted to min_energy <= section energy"},
+    {"step": 11,"name": "fills",     "axis": "-",              "needs": ["drums.fill_every_bars"],  "rule": "last bar of each section and every fill_every_bars"}
+  ],
+  "note_realisation": {
+    "drums":   "per 16th step: hit if grid p >= 0.99, else chance p * (0.4 + energy); ghost kicks at variation*energy; trap/halftime hat rolls (3-4 subdivisions) at 0.14*energy; fills replace the last 1-2 beats with snare/toms; crash on energetic section entries",
+    "bass":    "pattern hits select chord tone index + octave; last hit may chromatically approach the next chord (0.25*energy)",
+    "comp":    "rhythm hits voice the current chord with voice-leading (each tone placed nearest the moving centre)",
+    "pad":     "each chord slot held, voice-led, softer velocity",
+    "arp":     "shape order over voiced chord tones at arp step (doubled in quiet sections)",
+    "melody":  "motif of rhythm cells per section (motif_bars); contour = scale steps (step_bias) or leaps; strong beats snap to chord tones (chord_tone_on_strong); repeated sections re-use the motif with 25% contour inversion; phrase ends land on root/3rd; ai_weight steers step direction toward model (DawInference/LSTM) suggestions",
+    "counter": "same as melody, doubled durations, higher register, only in sections with energy >= 0.5",
+    "fx":      "sustained swell into sections whose energy rises by > 0.1",
+    "humanize":"timing +/- humanize*0.03 beats (never bar 1 beat 1); velocity jitter scaled by velocity_var; swing delays off-beat 8ths by swing*0.33 beat"
+  },
+  "engine_mapping": {
+    "maestro":    "AI-led: ai_weight=1.0 — shipped models steer melodic contour; plan from calculators passed to the pipeline via --score",
+    "hybrid":     "ai_weight=0.5 — models and rule logic share the melodic layer",
+    "realengine": "pure logic: own harmony engine; drums from spec grids seeded by --seed",
+    "tgpt":       "pipeline host; online LLM consultant when network inference is available (not part of note generation here)"
+  },
+  "outputs": {
+    "score_card": "outputs/sheet_music/score_card_<seed>_<ts>.json  (metadata.plan holds per-bar section/energy/chords)",
+    "midi":       "outputs/midi/",
+    "wav":        "outputs/wav/"
+  }
+}

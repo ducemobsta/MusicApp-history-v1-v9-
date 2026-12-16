@@ -1,0 +1,143 @@
+{
+ "sf2_name": "PMGLayer",
+ "schema": "pmg.sf2_layer_manifest/1",
+ "notes": "The studio's own layer (python3 -m studio.sf2io build-layer). Kits at bank 128 programs 100-102 and keyboards at bank 50 are free slots in Colombo GM/GS, so the layer never shadows a main-SoundFont preset. Weights make a seeded choice favour the user's own sounds: 5.0 against 1.0 for a Colombo kit (2026-10-28, the user wants the WAV kits over the SoundFont kits), so a trap, drill, R&B or neo-soul cue plays one of them about 2 times in 3, a boom bap or lo-fi cue about 5 in 6 (12 seeds each), and a Colombo kit the rest, for variety.",
+ "preferred": [
+  [
+   50,
+   0
+  ],
+  [
+   50,
+   2
+  ],
+  [
+   50,
+   4
+  ]
+ ],
+ "presets": [
+  {
+   "bank": 50,
+   "program": 0,
+   "name": "Nice Piano",
+   "role": "piano",
+   "source": "RolandNicePiano.sf2"
+  },
+  {
+   "bank": 50,
+   "program": 2,
+   "name": "U20 E Grand",
+   "role": "piano",
+   "source": "U20_Electric_Grand.sf2"
+  },
+  {
+   "bank": 50,
+   "program": 4,
+   "name": "Piano Rhodes",
+   "role": "electric_piano",
+   "source": "Rhodes3.sf2"
+  }
+ ],
+ "drums": [
+  {
+   "bank": 128,
+   "program": 100,
+   "name": "Crunk Kit",
+   "weight": 5.0,
+   "kit_styles": [
+    "trap",
+    "halftime"
+   ]
+  },
+  {
+   "bank": 128,
+   "program": 101,
+   "name": "Toomp Kit",
+   "weight": 5.0,
+   "kit_styles": [
+    "trap",
+    "boom_bap"
+   ]
+  },
+  {
+   "bank": 128,
+   "program": 102,
+   "name": "Pharrell Kit",
+   "weight": 5.0,
+   "kit_styles": [
+    "boom_bap",
+    "halftime",
+    "breakbeat"
+   ]
+  }
+ ],
+ "drums_by_genre": {
+  "trap": [
+   {
+    "bank": 128,
+    "program": 100,
+    "name": "Crunk Kit",
+    "role": "drums"
+   },
+   {
+    "bank": 128,
+    "program": 101,
+    "name": "Toomp Kit",
+    "role": "drums"
+   }
+  ],
+  "hip_hop": [
+   {
+    "bank": 128,
+    "program": 101,
+    "name": "Toomp Kit",
+    "role": "drums"
+   },
+   {
+    "bank": 128,
+    "program": 102,
+    "name": "Pharrell Kit",
+    "role": "drums"
+   }
+  ],
+  "rnb": [
+   {
+    "bank": 128,
+    "program": 102,
+    "name": "Pharrell Kit",
+    "role": "drums"
+   },
+   {
+    "bank": 128,
+    "program": 100,
+    "name": "Crunk Kit",
+    "role": "drums"
+   }
+  ],
+  "funk": [
+   {
+    "bank": 128,
+    "program": 102,
+    "name": "Pharrell Kit",
+    "role": "drums"
+   }
+  ],
+  "neo_soul": [
+   {
+    "bank": 128,
+    "program": 102,
+    "name": "Pharrell Kit",
+    "role": "drums"
+   }
+  ],
+  "pop": [
+   {
+    "bank": 128,
+    "program": 102,
+    "name": "Pharrell Kit",
+    "role": "drums"
+   }
+  ]
+ }
+}

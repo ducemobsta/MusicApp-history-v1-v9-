@@ -1,0 +1,33 @@
+{
+  "schema": "pmg.paths/1",
+  "description": "SINGLE SOURCE OF TRUTH for every ProMuGen path. All entries are relative to the directory containing this file (PMG_DataCenter). C++ DataCenter (engines/include/PMG/pmg_data_center.h) and Python (pmg_paths.py) both read it; nothing else may hardcode these locations. Absolute paths and '..' are rejected.",
+  "layout": {
+    "data":            "data",
+    "config":          "data/Config",
+    "knowledge":       "data/Knowledge",
+    "instructions":    "data/Instructions",
+    "tokenizers":      "data/Tokenizers",
+    "theory":          "data/theory_data",
+    "generation_spec": "data/generation_spec",
+    "orch_presets":    "data/orchestration_presets",
+    "drum_patterns":   "data/drum_patterns",
+    "motif_patterns":  "data/motif_patterns",
+    "plans":           "data/plans",
+    "conductor_scores":"data/conductor_scores",
+    "tesseract":       "data/tesseract_sync",
+    "memory":          "data/memory",
+    "models":          "models",
+    "soundfonts":      "data/soundfonts",
+    "synth_presets":   "data/synth_presets",
+    "outputs":         "outputs",
+    "midi":            "outputs/midi",
+    "wav":             "outputs/wav",
+    "mp3":             "outputs/mp3",
+    "sheet_music":     "outputs/sheet_music",
+    "tmp":             "outputs/tmp"
+  },
+  "registries": {
+    "sf2":   "data/soundfonts/sf2_registry.json",
+    "synth": "data/synth_presets/synth_index.json"
+  }
+}

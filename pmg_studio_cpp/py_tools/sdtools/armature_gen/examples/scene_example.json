@@ -1,0 +1,25 @@
+{
+  "_comment": "Paths are relative to this file. Make the sprites first:  python -m armature_gen make hero.glb -o out/hero_rigged.glb -- --clip Walking,Attack --view iso --size 128   (sheets land in out/sprites/)",
+  "bg": "background.png",
+  "size": "540x960", "fps": 24, "duration": 6.0, "shadow": true, "sub_style": "box",
+  "bgm": {"file": "theme.mp3", "volume": 0.22},
+  "tts": false,
+  "voices": {"Hero": {"voice": "en+m3", "pitch": 52, "speed": 160}, "Ogre": {"voice": "en+m1", "pitch": 22, "speed": 130}},
+  "camera": [
+    {"time": 0.0, "zoom": 1.0,  "focus": [0.50, 0.55]},
+    {"time": 1.0, "zoom": 1.6,  "focus": [0.32, 0.60], "ease": "smooth"},
+    {"time": 3.0, "zoom": 1.6,  "focus": [0.68, 0.60], "ease": "smooth"},
+    {"time": 5.0, "zoom": 1.05, "focus": [0.50, 0.55], "ease": "smooth"}
+  ],
+  "shake": [{"start": 4.2, "duration": 0.4, "intensity": 16}],
+  "sfx":   [{"file": "sword_slash.wav", "start": 4.2, "volume": 1.0}],
+  "actors": [
+    {"json": "out/sprites/Walking.json", "dir": "SE", "scale": 2.4, "start": [0.05, 0.72], "end": [0.30, 0.74], "end_time": 2.0},
+    {"json": "out/sprites/Attack.json",  "dir": "SE", "scale": 2.4, "start": [0.30, 0.74], "delay": 2.0, "loop": false},
+    {"json": "out/sprites/Walking.json", "dir": "NW", "scale": 2.4, "start": [0.95, 0.70], "end": [0.70, 0.72]}
+  ],
+  "dialogue": [
+    {"start": 0.6, "end": 2.9, "speaker": "Hero", "color": "#64D2FF", "text": "Hand over the map, or things get ugly."},
+    {"start": 3.1, "end": 5.1, "speaker": "Ogre", "color": "#FF6B6B", "text": "You're welcome to try, little knight!"}
+  ]
+}

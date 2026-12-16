@@ -1,0 +1,32 @@
+{
+ "schema": "pmg.sf2_registry/1",
+ "note": "Files are relative to this directory (the soundfonts dir in pmg_paths.json); the studio also looks in the user's own folder (~/PMGStudio/soundfonts on the phone). 'default' is the studio's pack: the user's own Merged_GM_Soundbank.sf2 (489 presets: a full GM bank plus variations, a synth family and the Proteus 2 and module2 libraries; 2026-11-02). 'backups' are the user's backup packs, in order (Colombo GM/GS Vanilla, then the base Colombo): used only when the default is missing, and reported as a substitute (studio/soundfonts.select_soundfont). 'soundfonts' are full GM/GS banks that can render a whole arrangement; 'layers' ride on top of the main one (FluidSynth loads them after it) -- the user's Producer_GM_Drums.sf2 is a layer too, loaded as a re-banked copy (studio/soundbanks.py); 'instruments' are single-instrument sources that are built into a layer, never rendered alone.",
+ "default": "Merged_GM_Soundbank",
+ "soundfonts": {
+  "Merged_GM_Soundbank": "Merged_GM_Soundbank.sf2",
+  "ColomboGMGS2_Vanilla": "ColomboGMGS2_Vanilla.sf2",
+  "ColomboGMGS2": "ColomboGMGS2.sf2",
+  "FluidR3_GM": "FluidR3_GM.sf2",
+  "SCX_Pro_tmp": "SCX_Pro_tmp.sf2"
+ },
+ "backups": [
+  "ColomboGMGS2_Vanilla",
+  "ColomboGMGS2"
+ ],
+ "manifests": {
+  "ColomboGMGS2_Vanilla": "colombo_vanilla_sf2_manifest.json",
+  "ColomboGMGS2": "colombo_sf2_manifest.json"
+ },
+ "layers": [
+  "PMGLayer"
+ ],
+ "instruments": {
+  "note": "the user's single-instrument SoundFonts; studio/data/pmg_layer.json copies them into PMGLayer.sf2 (bank 50: Nice Piano 0, U20 E Grand 2 (transposed +12: the source plays an octave low), Piano Rhodes 4)",
+  "piano": "RolandNicePiano",
+  "electric_grand": "U20_Electric_Grand",
+  "rhodes": "Rhodes3"
+ },
+ "catalogued_layers": [
+  "Producer_GM_Drums"
+ ]
+}
