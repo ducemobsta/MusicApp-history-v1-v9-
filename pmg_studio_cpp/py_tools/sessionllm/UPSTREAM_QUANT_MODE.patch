@@ -1,0 +1,336 @@
+Only in sessionllm/sessionllm: __pycache__
+diff -ru orig_compare/sessionllm/sessionllm/cli.py sessionllm/sessionllm/cli.py
+--- orig_compare/sessionllm/sessionllm/cli.py	2026-09-19 22:25:24.000000000 +0000
++++ sessionllm/sessionllm/cli.py	2026-09-22 13:17:53.566986972 +0000
+@@ -109,7 +109,7 @@
+     def common(sp):
+         sp.add_argument("model")
+         sp.add_argument("--ctx", type=int, default=None)
+-        sp.add_argument("--store", choices=("f32", "f16"), default="f32")
++        sp.add_argument("--store", choices=("f32", "f16", "quant"), default="f32")
+         sp.add_argument("-n", type=int, default=128, help="max new tokens")
+         sp.add_argument("--temp", type=float, default=0.7)
+         sp.add_argument("--top-k", type=int, default=40)
+diff -ru orig_compare/sessionllm/sessionllm/engine.py sessionllm/sessionllm/engine.py
+--- orig_compare/sessionllm/sessionllm/engine.py	2026-09-21 13:46:34.000000000 +0000
++++ sessionllm/sessionllm/engine.py	2026-09-22 20:02:21.813703635 +0000
+@@ -20,15 +20,61 @@
+ 
+ # ------------------------------------------------------------ lazy weights --
+ class LazyWeights:
+-    """name -> float32 ndarray, materialized on first use."""
++    """name -> float32 ndarray, materialized on first use.
+ 
+-    def __init__(self, providers, store="f32", verbose=False):
++    store="f32": cache every weight at full precision. Fastest per-token
++        (no repeated cast), but resident memory == full dequantized model
++        size, which for a >1B model can exceed a small sandbox's RAM.
++    store="f16": cache every 2-D weight as float16 (half the memory), but
++        every .get() re-casts the WHOLE cached matrix back to float32 --
++        correct, but that cast (read f16 + write f32, ~6 bytes/elem) runs
++        again on every forward call for every 2-D weight, every token.
++    store="quant": never cache a 2-D weight at all by default -- always
++        re-derive it from source (for GGUF, dequantize straight from the
++        mmapped quantized bytes). Resident memory stays close to the
++        file's on-disk (quantized) size instead of the f32/f16-dequantized
++        size, at the cost of paying dequant work every token instead of
++        once. This is the only mode of the three that reliably fits a
++        >1B model in a couple GB of RAM with no swap -- verified end to
++        end on a real 1.78B-param GGUF model in a 1-core/3.9GB sandbox.
++
++        big_elems (default: effectively "cache nothing", see below) lets
++        SMALL/medium 2-D weights be f16-cached too -- like store="f16",
++        but only for weights under big_elems total elements; anything at
++        or above that always stays uncached. Tuned right, this recovers
++        most of store="f16"'s speed for a model's many small hidden/FFN
++        matrices while still never permanently caching the one or two
++        huge vocab-sized matrices (embedding table, output projection)
++        that dominate a small model's total size. Whether it's worth
++        raising is a real memory tradeoff, not a free win -- measured on
++        that same 1.78B model: caching every hidden-layer weight needs
++        ~2.6GB nominally, but the actual peak while *building* that cache
++        ran noticeably higher from allocator fragmentation (many
++        differently-sized temporary buffers allocated and freed across
++        hundreds of tensors) and reliably exceeded 3.85GB -- i.e. it did
++        NOT fit in the box this was tuned on, despite the nominal number
++        looking safe. Only raise big_elems if you have meaningfully more
++        RAM than the nominal (cached-elements x 2 bytes) figure suggests,
++        and verify with a capped test (resource.setrlimit(RLIMIT_AS, ...)
++        makes an overrun a catchable MemoryError instead of an OOM-kill)
++        before trusting it in production on a given box.
++    """
++
++    def __init__(self, providers, store="f32", verbose=False, row_providers=None,
++                 sizes=None, big_elems=1):
+         self.providers = providers          # name -> callable() -> ndarray
++        self.row_providers = row_providers or {}   # name -> callable(idx) -> ndarray
++        self.sizes = sizes or {}            # name -> element count, known without dequantizing
++        self.big_elems = big_elems          # quant mode: 2-D weights at/above this are never cached
+         self.cache = {}
+         self.store = store
+         self.verbose = verbose
+         self.bytes = 0
+ 
++    def _is_big(self, name, a=None):
++        n = self.sizes.get(name, a.size if a is not None else None)
++        return n is not None and n >= self.big_elems
++
+     def get(self, name):
+         if name in self.cache:
+             w = self.cache[name]
+@@ -37,7 +83,11 @@
+         if fn is None:
+             return None
+         a = np.ascontiguousarray(fn(), dtype=np.float32)
+-        if self.store == "f16" and a.ndim == 2:
++        if self.store == "quant" and a.ndim == 2 and self._is_big(name, a):
++            # Huge vocab-sized weight: never cache, always re-derive from
++            # source (see class docstring for why this matters most here).
++            return a
++        if self.store in ("f16", "quant") and a.ndim == 2:
+             a16 = a.astype(np.float16)
+             self.cache[name] = a16
+             self.bytes += a16.nbytes
+@@ -46,8 +96,32 @@
+         self.bytes += a.nbytes
+         return a
+ 
++    def rows(self, name, idx):
++        """Fetch only the given rows of a 2-D weight (embedding-style lookup).
++
++        Uses a registered row provider for weights big enough to never be
++        cached (dequantizes only the needed rows, straight from the mmapped
++        bytes) -- otherwise falls back to materializing/caching the full
++        matrix (or reusing the cache) and indexing it.
++        """
++        if name in self.cache:
++            w = self.cache[name]
++            r = w[idx]
++            return r.astype(np.float32) if r.dtype == np.float16 else r
++        row_fn = self.row_providers.get(name)
++        if self.store == "quant" and row_fn is not None and self._is_big(name):
++            return np.ascontiguousarray(row_fn(idx), dtype=np.float32)
++        a = self.get(name)
++        return a[idx]
++
+     def preload(self):
+         for n in list(self.providers):
++            if self.store == "quant" and self._is_big(n):
++                # Never cached in this mode (see get()) -- eagerly computing
++                # it here would just do the work and throw it away, then
++                # pay for it again on first real use. It'll be read fresh,
++                # straight from the mmap, when the forward pass needs it.
++                continue
+             self.get(n)
+         return self.bytes
+ 
+@@ -110,20 +184,26 @@
+ 
+ 
+ def _gguf_providers(gg, cfg):
+-    prov = {}
++    prov, row_prov, sizes = {}, {}, {}
+     T = gg.tensors
+ 
+     def bind(dst, src):
+         t = T.get(src)
+         if t is not None:
+             prov[dst] = t.array
++            n = 1
++            for d in t.shape:
++                n *= d
++            sizes[dst] = n
++            if len(t.shape) == 2 and t.row_stride_bytes() is not None:
++                row_prov[dst] = t.rows
+ 
+     for dst, src in _GGUF_COMMON.items():
+         bind(dst, src)
+     for l in range(cfg.n_layer):
+         for dst, src in _GGUF_LAYER.items():
+             bind(f"h.{l}.{dst}", f"blk.{l}.{src}")
+-    return prov
++    return prov, row_prov, sizes
+ 
+ 
+ # ----------------------------------------------------------- HF/ST loading --
+@@ -313,12 +393,16 @@
+ 
+ 
+ def load(path, ctx=None, store="f32", preload=True, tokenizer_dir=None,
+-         verbose=False) -> Model:
++         verbose=False, big_elems=1) -> Model:
+     p = pathlib.Path(path)
+     if p.is_file() and p.suffix == ".gguf":
+         gg = GGUFFile(p)
+         cfg = _gguf_config(gg)
+-        w = LazyWeights(_gguf_providers(gg, cfg), store=store, verbose=verbose)
++        providers, row_providers, sizes = _gguf_providers(gg, cfg)
++        w = LazyWeights(providers, store=store, verbose=verbose,
++                         row_providers=row_providers, sizes=sizes,
++                         big_elems=big_elems)
++        w.quant_raw_bytes = sum(t.nbytes for t in gg.tensors.values())
+         try:
+             tok = BPETokenizer.from_gguf(gg, model=cfg.arch)
+         except Exception:
+@@ -333,5 +417,14 @@
+     m = Model(cfg, w, tok, src, ctx=ctx)
+     if preload:
+         n = w.preload()
+-        m.stats["weights_mb"] = round(n / 1e6, 1)
++        if store == "quant" and hasattr(w, "quant_raw_bytes"):
++            # n already includes the f16 cache for small/medium 2-D weights
++            # (see LazyWeights); add the on-disk (quantized) size of only
++            # the huge tensors that are never cached, for an honest total.
++            uncached_raw = sum(
++                t.nbytes for t in gg.tensors.values()
++                if len(t.shape) == 2 and (t.shape[0] * t.shape[1]) >= big_elems)
++            m.stats["weights_mb"] = round((n + uncached_raw) / 1e6, 1)
++        else:
++            m.stats["weights_mb"] = round(n / 1e6, 1)
+     return m
+diff -ru orig_compare/sessionllm/sessionllm/gguf.py sessionllm/sessionllm/gguf.py
+--- orig_compare/sessionllm/sessionllm/gguf.py	2026-09-19 22:25:24.000000000 +0000
++++ sessionllm/sessionllm/gguf.py	2026-09-22 13:17:38.996228479 +0000
+@@ -271,6 +271,39 @@
+         """Dequantized float32 tensor in numpy (row-major) shape."""
+         return dequantize(self.raw(), self.ttype, self.count).reshape(self.shape)
+ 
++    def row_stride_bytes(self):
++        """Bytes per row for a 2-D tensor, if rows fall on exact block
++        boundaries (true whenever cols is a multiple of the type's block
++        element count -- always true for real model hidden/vocab dims
++        against every supported block size: 32 or 256). Returns None for
++        1-D tensors or un-blocked types (F32/F16/BF16 don't need this path
++        at all) or in the rare case the row width doesn't divide evenly.
++        """
++        if len(self.shape) != 2 or self.ttype not in BLOCK:
++            return None
++        bsz, bel = BLOCK[self.ttype]
++        cols = self.shape[1]
++        if cols % bel != 0:
++            return None
++        return (cols // bel) * bsz
++
++    def rows(self, idx) -> np.ndarray:
++        """Dequantize only the given row indices of a 2-D tensor, reading
++        just those bytes from the mmap. Falls back to a full dequant+index
++        (still correct, just not memory/time-optimal) when the type can't
++        be sliced this way.
++        """
++        stride = self.row_stride_bytes()
++        if stride is None:
++            return self.array()[idx]
++        cols = self.shape[1]
++        full = self.raw()
++        out = np.empty((len(idx), cols), dtype=np.float32)
++        for j, i in enumerate(idx):
++            s = int(i) * stride
++            out[j] = dequantize(full[s:s + stride], self.ttype, cols)
++        return out
++
+     def __repr__(self):
+         return (f"<GGUFTensor {self.name} {self.shape} "
+                 f"{TYPE_NAME.get(self.ttype, self.ttype)}>")
+diff -ru orig_compare/sessionllm/sessionllm/models.py sessionllm/sessionllm/models.py
+--- orig_compare/sessionllm/sessionllm/models.py	2026-09-19 22:25:24.000000000 +0000
++++ sessionllm/sessionllm/models.py	2026-09-22 13:19:20.634338926 +0000
+@@ -132,6 +132,16 @@
+             raise KeyError(f"missing weight: {name}")
+         return t
+ 
++    def rows(self, name, idx):
++        """Embedding-style row lookup. Uses the weights provider's fast
++        row path when it has one (LazyWeights, store="quant"); falls back
++        to materializing the full weight and indexing it for any minimal
++        duck-typed provider (e.g. test doubles) that only implements get().
++        """
++        if hasattr(self.w, "rows"):
++            return self.w.rows(name, idx)
++        return self.g(name)[idx]
++
+     def new_cache(self, max_len=None):
+         return KVCache(self.cfg, max_len or self.cfg.ctx)
+ 
+@@ -142,7 +152,7 @@
+         ids = np.asarray(ids, dtype=np.int64)
+         T = ids.shape[0]
+         past = cache.n
+-        x = self.g("wte")[ids] + self.g("wpe")[past:past + T]
++        x = self.rows("wte", ids) + self.g("wpe")[past:past + T]
+         scale = 1.0 / np.sqrt(c.head_dim)
+         for l in range(c.n_layer):
+             p = f"h.{l}."
+@@ -175,7 +185,7 @@
+         ids = np.asarray(ids, dtype=np.int64)
+         T = ids.shape[0]
+         past = cache.n
+-        x = self.g("wte")[ids].astype(np.float32)
++        x = self.rows("wte", ids).astype(np.float32)
+         cos = self.cos[past:past + T]
+         sin = self.sin[past:past + T]
+         scale = 1.0 / np.sqrt(c.head_dim)
+diff -ru orig_compare/sessionllm/sessionllm/tests.py sessionllm/sessionllm/tests.py
+--- orig_compare/sessionllm/sessionllm/tests.py	2026-09-19 22:25:24.000000000 +0000
++++ sessionllm/sessionllm/tests.py	2026-09-22 20:02:33.618267202 +0000
+@@ -154,6 +154,53 @@
+         check(f"{q} logits", e < tol, f"max_rel={e:.3f} size={p.stat().st_size//1024}KB")
+ 
+ 
++def test_quant_store(tmp, arch):
++    print(f"[{arch} store=quant]")
++    canon, cfg = (synth.tiny_gpt2(vocab=256) if arch == "gpt2"
++                  else synth.tiny_qwen2(vocab=256))
++    toks = [__import__("sessionllm.tokenizer",
++                       fromlist=["BYTE_ENC"]).BYTE_ENC[i] for i in range(255)]
++    toks.append("<|endoftext|>")
++    p = synth.write_gguf_model(tmp / f"{arch}_quantstore.gguf", canon, cfg,
++                                toks, quant="Q4_K")
++    m_f32 = load(p, store="f32")
++    ids = [1, 5, 33, 60, 200]
++    base = logits_of(m_f32, ids)
++
++    # default (big_elems=1): every 2-D weight counts as "big", so none of
++    # them are ever cached -- exercises the always-fresh path (and, for
++    # gguf, the row-lookup path) exactly, so this should match store="f32"
++    # bit-for-bit (same dequant math, just not cached). This is the safe,
++    # verified-to-fit-in-a-tight-sandbox default.
++    m_never = load(p, store="quant")
++    check("quant store (never-cache path): 2-D weight not cached",
++          all(v.ndim != 2 for v in m_never.w.cache.values()))
++    a = logits_of(m_never, ids)
++    check("quant store (never-cache path) matches f32 store bit-for-bit",
++          np.array_equal(base, a),
++          f"max_abs_diff={float(np.max(np.abs(base - a))):.3e}")
++    m_never.reset()
++    m_never.eval([ids[0]])
++    m_f32.reset()
++    m_f32.eval([ids[0]])
++    la = m_f32.net.forward([ids[1]], m_f32.cache)
++    lb = m_never.net.forward([ids[1]], m_never.cache)
++    check("quant store (never-cache path) row-lookup matches f32 store",
++          np.array_equal(la, lb))
++
++    # big_elems raised: this tiny model's weights are all well under the
++    # threshold, so they get f16-cached like store="f16" -- same accuracy
++    # tolerance as the existing F16 quantized-path check, not bit-exact.
++    # (Only worth raising on a box with real headroom -- see class docstring.)
++    m_default = load(p, store="quant", big_elems=20_000_000)
++    check("quant store (big_elems raised): small 2-D weight IS cached",
++          any(v.ndim == 2 for v in m_default.w.cache.values()))
++    b = logits_of(m_default, ids)
++    e = rel_err(b, base)
++    check("quant store (default threshold) matches f32 store", e < 1e-2,
++          f"max_rel={e:.3f}")
++
++
+ def test_reference_parity(tmp, arch):
+     print(f"[{arch} vs naive reference]")
+     from . import reference
+@@ -198,6 +245,7 @@
+             test_reference_parity(tmp, arch)
+             test_arch(tmp, arch)
+             test_quantized_path(tmp, arch)
++            test_quant_store(tmp, arch)
+     finally:
+         shutil.rmtree(tmp, ignore_errors=True)
+     print(f"\n{OK} passed, {FAIL} failed")

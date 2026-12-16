@@ -1,0 +1,1672 @@
+[
+  {
+    "name": "list_options",
+    "description": "List valid asset types, actions, grid modes, art styles, map modes and prop strategies.",
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "capabilities",
+    "description": "Report which generation capabilities the configured backend has, and whether ffmpeg/scipy are available.",
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "plan_asset",
+    "description": "Plan sheet shape(s), component mode, alignment, body-only/FX split and workflow for a sprite request. Call before generating anything.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "asset_type": {
+          "type": "string",
+          "enum": [
+            "player",
+            "npc",
+            "creature",
+            "character",
+            "spell",
+            "projectile",
+            "impact",
+            "prop",
+            "summon",
+            "fx"
+          ]
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "single",
+            "idle",
+            "cast",
+            "attack",
+            "shoot",
+            "jump",
+            "hurt",
+            "combat",
+            "walk",
+            "run",
+            "hover",
+            "charge",
+            "projectile",
+            "impact",
+            "explode",
+            "death"
+          ]
+        },
+        "actions": {
+          "type": "array",
+          "description": "Several actions for one character -> one sheet each (hero_action_bundle).",
+          "items": {
+            "type": "string",
+            "enum": [
+              "single",
+              "idle",
+              "cast",
+              "attack",
+              "shoot",
+              "jump",
+              "hurt",
+              "combat",
+              "walk",
+              "run",
+              "hover",
+              "charge",
+              "projectile",
+              "impact",
+              "explode",
+              "death"
+            ]
+          }
+        },
+        "view": {
+          "type": "string",
+          "enum": [
+            "topdown",
+            "side",
+            "3/4"
+          ]
+        },
+        "frames": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "is_hero": {
+          "type": "boolean"
+        },
+        "size": {
+          "type": "string",
+          "description": "'large' for bosses (3x3 idle).",
+          "enum": [
+            "normal",
+            "large"
+          ]
+        },
+        "art_style": {
+          "type": "string",
+          "description": "Art style.",
+          "enum": [
+            "pixel_art",
+            "clean_hd",
+            "pixel_inspired",
+            "retro_pixel",
+            "project-native"
+          ]
+        },
+        "has_reference": {
+          "type": "boolean"
+        },
+        "directions": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "engine_layout": {
+          "type": "string",
+          "description": "Final delivery layout the engine needs.",
+          "enum": [
+            "row_strip",
+            "atlas"
+          ]
+        },
+        "cell_size": {
+          "type": "integer",
+          "minimum": 16
+        }
+      },
+      "required": [
+        "asset_type"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "plan_map_props",
+    "description": "Classify map objects (compact / wide / tall / collision / strip) and group compact ones into square prop packs; everything else gets one-by-one / strip / wide-pack.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "props": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "aspect": {
+                "type": "number",
+                "description": "width/height"
+              },
+              "collision": {
+                "type": "boolean"
+              },
+              "repeatable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "props"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "suggest_map_mode",
+    "description": "Pick tile_mode / scene_mode / side_scroll_mode / grid_mode / room_chunk_mode / baked_scene_mode from a game description.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "description"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "build_constraints",
+    "description": "Append the invariant technical clauses (magenta background, exact grid, containment, identity lock, body-only, reference role) to a creative prompt YOU wrote. Does not write creative content.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "creative_prompt": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "sheet",
+            "prop_pack",
+            "single",
+            "base_map"
+          ]
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cols": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "art_style": {
+          "type": "string",
+          "description": "Art style.",
+          "enum": [
+            "pixel_art",
+            "clean_hd",
+            "pixel_inspired",
+            "retro_pixel",
+            "project-native"
+          ]
+        },
+        "view": {
+          "type": "string",
+          "enum": [
+            "topdown",
+            "side",
+            "3/4"
+          ]
+        },
+        "body_only": {
+          "type": "boolean"
+        },
+        "grounded": {
+          "type": "boolean"
+        },
+        "has_reference": {
+          "type": "boolean"
+        },
+        "reference_keep": {
+          "type": "string"
+        },
+        "reference_change": {
+          "type": "string"
+        },
+        "guide_attached": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "creative_prompt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "make_layout_guide",
+    "description": "Create a geometry-only layout guide PNG (slots, centre lines, safe area) to pass as the image input of an image-to-image call.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cols": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "output": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "cell_width": {
+          "type": "integer",
+          "minimum": 32
+        },
+        "cell_height": {
+          "type": "integer",
+          "minimum": 32
+        },
+        "safe_margin_x": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "safe_margin_y": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "label_cells": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "rows",
+        "cols",
+        "output"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "generate_image",
+    "description": "Generate an image via the configured backend. No refs -> text-to-image; `image` -> edit/restyle that one image; `images` (2+) -> reference composition. Saves <output>.prompt.txt beside it.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "prompt": {
+          "type": "string"
+        },
+        "output": {
+          "type": "string",
+          "description": "Where to save the PNG."
+        },
+        "image": {
+          "type": "string",
+          "description": "ONE source image to edit/keep identity from."
+        },
+        "images": {
+          "type": "array",
+          "description": "2+ reference images.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "aspect_ratio": {
+          "type": "string",
+          "description": "e.g. 1:1, 16:9, 9:16, 3:4, 4:3."
+        }
+      },
+      "required": [
+        "prompt",
+        "output"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "generate_video",
+    "description": "Animate ONE still (image-to-video). Use a magenta-background base, in-place motion, locked camera. Output feeds video_to_sprite.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "prompt": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string",
+          "description": "Source still."
+        },
+        "output": {
+          "type": "string",
+          "description": "Where to save the .mp4."
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "resolution": {
+          "type": "string",
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ]
+        }
+      },
+      "required": [
+        "prompt",
+        "image",
+        "output"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "run_sprite_sheet_job",
+    "description": "One-shot: generate a raw magenta sheet -> process_sprite_sheet -> qc_sprite_sheet, regenerating up to `attempts` times with technical fix hints. Always still requires visual review.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "prompt": {
+          "type": "string",
+          "description": "Full prompt (creative + build_constraints output)."
+        },
+        "output_dir": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "process_args": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "description": "Named grid mode (idle, run, attack, player_sheet, ...) or 'sheet'/'single'; use rows+cols for custom grids."
+            },
+            "rows": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "cols": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "cell_size": {
+              "type": "integer",
+              "description": "Output cell px (default 128, 96 for 4x4).",
+              "minimum": 16
+            },
+            "label_prefix": {
+              "type": "string"
+            },
+            "labels": {
+              "type": "array",
+              "description": "Explicit frame names (len rows*cols).",
+              "items": {
+                "type": "string"
+              }
+            },
+            "threshold": {
+              "type": "integer",
+              "description": "Hard magenta key distance (default 100).",
+              "minimum": 0
+            },
+            "edge_threshold": {
+              "type": "integer",
+              "description": "Border-connected key distance (default 150).",
+              "minimum": 0
+            },
+            "fit_scale": {
+              "type": "number",
+              "description": "Fraction of the cell the largest frame may fill (default 0.85).",
+              "minimum": 0.1,
+              "maximum": 1
+            },
+            "trim_border": {
+              "type": "integer",
+              "description": "px trimmed from each source cell first (default 4).",
+              "minimum": 0
+            },
+            "edge_clean_depth": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "align": {
+              "type": "string",
+              "description": "feet/bottom pin the bbox bottom; center centres; preserve keeps each frame's vertical offset (jumps).",
+              "enum": [
+                "center",
+                "bottom",
+                "feet",
+                "preserve"
+              ]
+            },
+            "shared_scale": {
+              "type": "boolean",
+              "description": "One scale for all frames (default true)."
+            },
+            "component_mode": {
+              "type": "string",
+              "description": "largest = drop detached specks (body sheets); all = keep detached FX.",
+              "enum": [
+                "all",
+                "largest"
+              ]
+            },
+            "component_padding": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "min_component_area": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "edge_touch_margin": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reject_edge_touch": {
+              "type": "boolean"
+            },
+            "despill": {
+              "type": "boolean",
+              "description": "Neutralise pink tint along the cut edge."
+            },
+            "duration_ms": {
+              "type": "integer",
+              "minimum": 10
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "image": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reference_dir": {
+          "type": "string",
+          "description": "Accepted idle/run output dir for the body-scale check."
+        },
+        "attempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "cyclic": {
+          "type": "boolean"
+        },
+        "aspect_ratio": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt",
+        "output_dir",
+        "process_args"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "process_sprite_sheet",
+    "description": "Chroma-key a magenta-background sheet, split the grid, normalise frames, write frames/sheet/GIF/pipeline-meta.json and per-frame QC.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "type": "string",
+          "description": "Raw generated sheet."
+        },
+        "output_dir": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "Saved as prompt-used.txt."
+        },
+        "mode": {
+          "type": "string",
+          "description": "Named grid mode (idle, run, attack, player_sheet, ...) or 'sheet'/'single'; use rows+cols for custom grids."
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cols": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cell_size": {
+          "type": "integer",
+          "description": "Output cell px (default 128, 96 for 4x4).",
+          "minimum": 16
+        },
+        "label_prefix": {
+          "type": "string"
+        },
+        "labels": {
+          "type": "array",
+          "description": "Explicit frame names (len rows*cols).",
+          "items": {
+            "type": "string"
+          }
+        },
+        "threshold": {
+          "type": "integer",
+          "description": "Hard magenta key distance (default 100).",
+          "minimum": 0
+        },
+        "edge_threshold": {
+          "type": "integer",
+          "description": "Border-connected key distance (default 150).",
+          "minimum": 0
+        },
+        "fit_scale": {
+          "type": "number",
+          "description": "Fraction of the cell the largest frame may fill (default 0.85).",
+          "minimum": 0.1,
+          "maximum": 1
+        },
+        "trim_border": {
+          "type": "integer",
+          "description": "px trimmed from each source cell first (default 4).",
+          "minimum": 0
+        },
+        "edge_clean_depth": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "align": {
+          "type": "string",
+          "description": "feet/bottom pin the bbox bottom; center centres; preserve keeps each frame's vertical offset (jumps).",
+          "enum": [
+            "center",
+            "bottom",
+            "feet",
+            "preserve"
+          ]
+        },
+        "shared_scale": {
+          "type": "boolean",
+          "description": "One scale for all frames (default true)."
+        },
+        "component_mode": {
+          "type": "string",
+          "description": "largest = drop detached specks (body sheets); all = keep detached FX.",
+          "enum": [
+            "all",
+            "largest"
+          ]
+        },
+        "component_padding": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "min_component_area": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "edge_touch_margin": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reject_edge_touch": {
+          "type": "boolean"
+        },
+        "despill": {
+          "type": "boolean",
+          "description": "Neutralise pink tint along the cut edge."
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 10
+        }
+      },
+      "required": [
+        "input",
+        "output_dir"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "qc_sprite_sheet",
+    "description": "Quantitative QC of a processed sheet dir: edge contact, empty frames, magenta residue, scale drift, body-vs-reference height, frozen frames, loop closure.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "sheet_dir": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "reference_dir": {
+          "type": "string",
+          "description": "Accepted idle/run dir to compare body height against."
+        },
+        "cyclic": {
+          "type": "boolean"
+        },
+        "max_scale_drift": {
+          "type": "number"
+        },
+        "max_residue": {
+          "type": "number"
+        },
+        "min_body_ratio": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "sheet_dir"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "make_contact_sheet",
+    "description": "Labelled grid of images on a checkerboard for visual side-by-side / flip-test review. Give `images` or a processed `sheet_dir`.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "images": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sheet_dir": {
+          "type": "string",
+          "description": "process_sprite_sheet output dir (uses its frames in order)."
+        },
+        "output": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "thumb": {
+          "type": "integer",
+          "minimum": 32
+        },
+        "labels": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "output"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "assemble_atlas",
+    "description": "Pack QC-passed per-action sheet dirs into one engine atlas PNG + JSON (TexturePacker JSON-hash style + animations). Pads, never scales.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "sheet_dir": {
+                "type": "string",
+                "description": "Path inside the workspace."
+              },
+              "frames": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "fps": {
+                "type": "number"
+              },
+              "loop": {
+                "type": "boolean"
+              },
+              "anchor": {
+                "type": "string",
+                "enum": [
+                  "feet",
+                  "bottom",
+                  "center"
+                ]
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "output_dir": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "name": {
+          "type": "string"
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pivot": {
+          "type": "array",
+          "description": "[x,y] 0..1 applied to every frame.",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "actions",
+        "output_dir"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "video_to_sprite",
+    "description": "ffmpeg-extract a video, magenta-key the frames, optionally detect one seamless loop, then sample/normalise dense strips/grids/GIFs.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "video": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "output_dir": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "name": {
+          "type": "string"
+        },
+        "frame_counts": {
+          "type": "string",
+          "description": "e.g. '8,16,24'."
+        },
+        "cell_size": {
+          "type": "integer",
+          "minimum": 16
+        },
+        "body_height": {
+          "type": "integer",
+          "minimum": 8
+        },
+        "foot_y": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fps": {
+          "type": "number",
+          "description": "0 = every decoded frame."
+        },
+        "dist": {
+          "type": "number"
+        },
+        "anchor": {
+          "type": "string",
+          "enum": [
+            "feet",
+            "center"
+          ]
+        },
+        "action": {
+          "type": "string",
+          "description": "File prefix: run/walk/idle..."
+        },
+        "cycle": {
+          "type": "string",
+          "description": "auto = find one loop and sample only that.",
+          "enum": [
+            "none",
+            "auto"
+          ]
+        },
+        "min_cycle_len": {
+          "type": "integer",
+          "minimum": 2
+        }
+      },
+      "required": [
+        "video",
+        "output_dir"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "extract_prop_pack",
+    "description": "Cut a magenta prop-pack sheet into transparent <label>/prop.png files + manifest. Use reject_edge_touch to refuse cropped props.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cols": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "output_dir": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "manifest": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "component_mode": {
+          "type": "string",
+          "enum": [
+            "all",
+            "largest"
+          ]
+        },
+        "component_padding": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "min_component_area": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reject_edge_touch": {
+          "type": "boolean"
+        },
+        "keep_empty": {
+          "type": "boolean"
+        },
+        "despill": {
+          "type": "boolean"
+        },
+        "trim_border": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "edge_clean_depth": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "threshold": {
+          "type": "integer"
+        },
+        "edge_threshold": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "input",
+        "rows",
+        "cols",
+        "output_dir"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "compose_layered_preview",
+    "description": "Flatten base + placed props (y-sorted, foreground last) into a QA-only preview PNG.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "base": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "placements": {
+          "type": "string",
+          "description": "JSON list or {props/foreground/objects: [...]}"
+        },
+        "output": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "report": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        }
+      },
+      "required": [
+        "base",
+        "placements",
+        "output"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "validate_map_bundle",
+    "description": "Validate a map-bundle.json against the map doctrine (dimensions, prompts, alpha, parallax, metadata, critical points). Errors block 'done'.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "manifest": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        }
+      },
+      "required": [
+        "manifest"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "normalize_image",
+    "description": "Deterministically resize/crop/pad an image to an exact canvas (e.g. a parallax plate to stage_canvas).",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "output": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fit": {
+          "type": "string",
+          "enum": [
+            "cover",
+            "contain",
+            "stretch"
+          ]
+        },
+        "pad_color": {
+          "type": "string",
+          "description": "'transparent' or '#RRGGBB'."
+        }
+      },
+      "required": [
+        "input",
+        "output",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "tile_seam_check",
+    "description": "The mandatory real-repeat test for a seamless tile: writes repeat-preview.png and measures seam + tone-gradient problems.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "tile": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "output_dir": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "repeat": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 6
+        }
+      },
+      "required": [
+        "tile",
+        "output_dir"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "slice_tileset",
+    "description": "Slice an edge-to-edge tileset image into equal tiles (e.g. a 3x3 transition set).",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "image": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cols": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "output_dir": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tile_size": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "image",
+        "rows",
+        "cols",
+        "output_dir"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "rotation_variants",
+    "description": "Write 0/90/180/270 rotations of a square edge/corner tile. Only valid if the art encodes no direction (light, gravity, text).",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "tile": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "output_dir": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "stem": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tile",
+        "output_dir"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "inspect_image",
+    "description": "Facts about an image (size, alpha, bbox, colours, magenta background/residue) and an optional downscaled preview PNG to attach to your vision input. Use this wherever the skills say 'look at the image'.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "preview": {
+          "type": "string",
+          "description": "Optional preview output path."
+        },
+        "preview_max": {
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 2048
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "composite_on_magenta",
+    "description": "Place an existing transparent sprite on solid #FF00FF (base still for image-to-video, or to re-key).",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "output": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "margin": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "input",
+        "output"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "list_rig_clips",
+    "description": "Inspect a GLB: is it skinned, which animation clips it has, whether it needs rig_character.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "glb": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        }
+      },
+      "required": [
+        "glb"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "rig_character",
+    "description": "Auto-rig a bare humanoid mesh GLB (T/A-pose): Mixamo 65-bone armature + skin weights + the bundled animation clips. ~5-30 s, no GPU. Check `warnings` and render a test pose.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "src": {
+          "type": "string",
+          "description": "Unrigged .glb."
+        },
+        "dst": {
+          "type": "string",
+          "description": "Output rigged .glb."
+        },
+        "clips": {
+          "type": "array",
+          "description": "Clip names to embed; omit for all.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fingers": {
+          "type": "boolean"
+        },
+        "sigma": {
+          "type": "number",
+          "description": "Skin blend softness, fraction of height (default 0.02).",
+          "minimum": 0.002,
+          "maximum": 0.1
+        },
+        "overrides": {
+          "type": "object",
+          "description": "Joint position fixes in input coords, e.g. {\"LeftHand\": [0.5,1.07,0.07]}.",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "library": {
+          "type": "array",
+          "description": "Shattered Dreams animation library clips to embed too: \"set/clip\" ids or full names (find them with list_library_clips).",
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "maxItems": 64
+        }
+      },
+      "required": [
+        "src",
+        "dst"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "list_library_clips",
+    "description": "Search the Shattered Dreams animation library (1,100+ clips on the universal rig: movement, guns, melee, dance, creatures ...) for clips rig_character can embed.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Words in the clip name or id."
+        },
+        "group": {
+          "type": "string",
+          "description": "move | gun | melee | react | life | dance | creature | vehicle"
+        },
+        "game": {
+          "type": "string",
+          "description": "fps | fighter | rpg | horror | city ..."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "equip_gear",
+    "description": "Skin gear meshes (vest, helmet, weapon...) to a rigged body GLB so they animate with it; hides body triangles under the gear.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string",
+          "description": "Rigged .glb."
+        },
+        "gear": {
+          "type": "array",
+          "description": "Gear .glb files.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "output": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "hide_body": {
+          "type": "boolean"
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 100
+        },
+        "offset": {
+          "type": "array",
+          "description": "[x,y,z] applied to gear first.",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "body",
+        "gear",
+        "output"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "plan_rig_render",
+    "description": "Pick render options (view, directions, cell size, style) and map wanted actions to a GLB's actual clip names for a game type.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "game_type": {
+          "type": "string",
+          "description": "platformer | beat_em_up | rpg_topdown | iso | fighting | visual_novel"
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "smooth",
+            "realistic",
+            "cel",
+            "toon-pop",
+            "pixel",
+            "comic"
+          ]
+        },
+        "actions": {
+          "type": "array",
+          "description": "e.g. idle, walk, run, attack.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "available_clips": {
+          "type": "array",
+          "description": "clip_names from list_rig_clips.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "game_type"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "render_rig_sprites",
+    "description": "Render a rigged GLB into transparent sprite sheets + clip JSON (orthographic, deterministic, no backend needed). Supports side/front/iso, N directions, styles, trim/mirror/indexed packing, sockets, GIFs.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "glb": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "output_dir": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "clips": {
+          "type": "array",
+          "description": "Clip names; omit for all.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "character_height_m": {
+          "type": "number",
+          "description": "Real height; turns on world-scale (same px/metre across characters).",
+          "minimum": 0.2,
+          "maximum": 20
+        },
+        "view": {
+          "type": "string",
+          "enum": [
+            "iso",
+            "side",
+            "front"
+          ]
+        },
+        "dirs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "yaw0": {
+          "type": "number"
+        },
+        "elev": {
+          "type": "number"
+        },
+        "ppm": {
+          "type": "number",
+          "description": "world-scale pixels per metre.",
+          "minimum": 8
+        },
+        "size": {
+          "type": "string",
+          "description": "Cell size N or WxH."
+        },
+        "pad": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fps": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "clip_fps": {
+          "type": "string",
+          "description": "PAT=FPS,..."
+        },
+        "frames": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 240
+        },
+        "ssaa": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "cols": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_sheet": {
+          "type": "integer",
+          "minimum": 256
+        },
+        "trim": {
+          "type": "boolean"
+        },
+        "mirror": {
+          "type": "boolean"
+        },
+        "mirror_clips": {
+          "type": "string"
+        },
+        "pot": {
+          "type": "boolean"
+        },
+        "low_end": {
+          "type": "boolean"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "rgba8",
+            "rgba4444",
+            "indexed",
+            "indexed-alpha"
+          ]
+        },
+        "colors": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 256
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "smooth",
+            "realistic",
+            "cel",
+            "toon-pop",
+            "pixel",
+            "comic"
+          ]
+        },
+        "shader": {
+          "type": "string",
+          "enum": [
+            "lambert",
+            "blinn",
+            "matcap",
+            "flat"
+          ]
+        },
+        "matcap": {
+          "type": "string",
+          "enum": [
+            "clay",
+            "chrome",
+            "gold",
+            "jade",
+            "pearl"
+          ]
+        },
+        "ao": {
+          "type": "number"
+        },
+        "shadow_blob": {
+          "type": "number"
+        },
+        "cel": {
+          "type": "integer"
+        },
+        "rim": {
+          "type": "number"
+        },
+        "pop": {
+          "type": "number"
+        },
+        "palette": {
+          "type": "integer"
+        },
+        "ink": {
+          "type": "number"
+        },
+        "outline": {
+          "type": "integer"
+        },
+        "outline_color": {
+          "type": "string"
+        },
+        "pixel": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "hard_alpha": {
+          "type": "boolean"
+        },
+        "posterize": {
+          "type": "integer"
+        },
+        "dither": {
+          "type": "boolean"
+        },
+        "hue": {
+          "type": "number"
+        },
+        "root_motion": {
+          "type": "boolean"
+        },
+        "parts": {
+          "type": "boolean"
+        },
+        "gif": {
+          "type": "boolean"
+        },
+        "sockets": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "glb",
+        "output_dir"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "import_rig_clip",
+    "description": "Bridge: unpack one direction of a rendered rig clip JSON into a gamekit sheet dir (frame PNGs + pipeline-meta.json + GIF) that qc_sprite_sheet, make_contact_sheet and assemble_atlas accept. Handles trimmed/mirrored/indexed clips. Omit clip_json to import every clip in `render_dir`.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "clip_json": {
+          "type": "string",
+          "description": "One <clip>.json from render_rig_sprites."
+        },
+        "render_dir": {
+          "type": "string",
+          "description": "Alternative: import all clips of this render dir."
+        },
+        "output_dir": {
+          "type": "string",
+          "description": "Path inside the workspace."
+        },
+        "direction": {
+          "type": "string",
+          "description": "Direction name (E, SE, ...) or 'first'. With render_dir: omit for all directions."
+        },
+        "clips": {
+          "type": "array",
+          "description": "With render_dir: only these clips.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "name": {
+          "type": "string"
+        },
+        "variant": {
+          "type": "string",
+          "description": "Indexed recolour palette name."
+        },
+        "gif": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "output_dir"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "make_scene_video",
+    "description": "Render a 2.5D scene MP4 from rig sprite sheets: actors with paths, camera keyframes, shake, dialogue boxes, optional offline TTS, SFX, BGM. Needs ffmpeg. All referenced files must be inside the workspace.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "scene": {
+          "type": "object",
+          "description": "sprite2video scene: {bg, size, fps, duration, shadow, camera[], shake[], sfx[], bgm, actors[{json,dir,scale,start,end,end_time,delay,loop}], dialogue[{start,end,speaker,text,color}]}"
+        },
+        "output": {
+          "type": "string",
+          "description": "Output .mp4."
+        }
+      },
+      "required": [
+        "scene",
+        "output"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

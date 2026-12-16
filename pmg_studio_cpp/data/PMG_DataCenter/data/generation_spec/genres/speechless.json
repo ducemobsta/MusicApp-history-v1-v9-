@@ -1,0 +1,2033 @@
+{
+ "schema": "pmg.genre_spec/1",
+ "genre": "speechless",
+ "aliases": [],
+ "tempo": {
+  "min": 75,
+  "max": 100
+ },
+ "swing": {
+  "min": 0.12,
+  "max": 0.2
+ },
+ "humanize": 0.18,
+ "scales": [
+  {
+   "name": "minor",
+   "weight": 3
+  },
+  {
+   "name": "dorian",
+   "weight": 1
+  },
+  {
+   "name": "mixolydian",
+   "weight": 1
+  }
+ ],
+ "progressions": [
+  {
+   "mode": "major",
+   "source": "I V vi IV",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    },
+    {
+     "root": 9,
+     "quality": "minor"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "vi IV I V",
+   "chords": [
+    {
+     "root": 9,
+     "quality": "minor"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I vi IV V",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 9,
+     "quality": "minor"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I IV V I",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    },
+    {
+     "root": 0,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I V vi iii IV I IV V",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    },
+    {
+     "root": 9,
+     "quality": "minor"
+    },
+    {
+     "root": 4,
+     "quality": "minor"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "vi iii IV I",
+   "chords": [
+    {
+     "root": 9,
+     "quality": "minor"
+    },
+    {
+     "root": 4,
+     "quality": "minor"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 0,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I iii vi IV",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 4,
+     "quality": "minor"
+    },
+    {
+     "root": 9,
+     "quality": "minor"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "IV I V vi",
+   "chords": [
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    },
+    {
+     "root": 9,
+     "quality": "minor"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I V IV V",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I III IV iv",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 4,
+     "quality": "major"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 5,
+     "quality": "minor"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "vi IV I iii",
+   "chords": [
+    {
+     "root": 9,
+     "quality": "minor"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 4,
+     "quality": "minor"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I V vi IV I V I",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    },
+    {
+     "root": 9,
+     "quality": "minor"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    },
+    {
+     "root": 0,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "bVI bVII I",
+   "chords": [
+    {
+     "root": 8,
+     "quality": "major"
+    },
+    {
+     "root": 10,
+     "quality": "major"
+    },
+    {
+     "root": 0,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I V vi iii IV",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    },
+    {
+     "root": 9,
+     "quality": "minor"
+    },
+    {
+     "root": 4,
+     "quality": "minor"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "IV V I vi",
+   "chords": [
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    },
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 9,
+     "quality": "minor"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I bVII IV I",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 10,
+     "quality": "major"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 0,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I V bVII IV",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    },
+    {
+     "root": 10,
+     "quality": "major"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "vi V IV iii",
+   "chords": [
+    {
+     "root": 9,
+     "quality": "minor"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 4,
+     "quality": "minor"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I bVI IV I",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 8,
+     "quality": "major"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 0,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I V vi ii IV I",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    },
+    {
+     "root": 9,
+     "quality": "minor"
+    },
+    {
+     "root": 2,
+     "quality": "minor"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 0,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I vi ii V",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 9,
+     "quality": "minor"
+    },
+    {
+     "root": 2,
+     "quality": "minor"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "IV vi I V",
+   "chords": [
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 9,
+     "quality": "minor"
+    },
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I bIII IV I",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 3,
+     "quality": "major"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 0,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "vi I IV V",
+   "chords": [
+    {
+     "root": 9,
+     "quality": "minor"
+    },
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I IV vi V",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 9,
+     "quality": "minor"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "ii V I vi",
+   "chords": [
+    {
+     "root": 2,
+     "quality": "minor"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    },
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 9,
+     "quality": "minor"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I V bVII IV",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    },
+    {
+     "root": 10,
+     "quality": "major"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "vi ii V I",
+   "chords": [
+    {
+     "root": 9,
+     "quality": "minor"
+    },
+    {
+     "root": 2,
+     "quality": "minor"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    },
+    {
+     "root": 0,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I IV bVII I",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 10,
+     "quality": "major"
+    },
+    {
+     "root": 0,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "iii vi ii V",
+   "chords": [
+    {
+     "root": 4,
+     "quality": "minor"
+    },
+    {
+     "root": 9,
+     "quality": "minor"
+    },
+    {
+     "root": 2,
+     "quality": "minor"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I vi iii IV",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 9,
+     "quality": "minor"
+    },
+    {
+     "root": 4,
+     "quality": "minor"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "IV V iii vi",
+   "chords": [
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    },
+    {
+     "root": 4,
+     "quality": "minor"
+    },
+    {
+     "root": 9,
+     "quality": "minor"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I bVII bVI bVII",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 10,
+     "quality": "major"
+    },
+    {
+     "root": 8,
+     "quality": "major"
+    },
+    {
+     "root": 10,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "vi IV V iii",
+   "chords": [
+    {
+     "root": 9,
+     "quality": "minor"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    },
+    {
+     "root": 4,
+     "quality": "minor"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I iii IV V",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 4,
+     "quality": "minor"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "bVI bIII bVII I",
+   "chords": [
+    {
+     "root": 8,
+     "quality": "major"
+    },
+    {
+     "root": 3,
+     "quality": "major"
+    },
+    {
+     "root": 10,
+     "quality": "major"
+    },
+    {
+     "root": 0,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I V bVI IV",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    },
+    {
+     "root": 8,
+     "quality": "major"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "ii IV V I",
+   "chords": [
+    {
+     "root": 2,
+     "quality": "minor"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    },
+    {
+     "root": 0,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I vi bVI bVII",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 9,
+     "quality": "minor"
+    },
+    {
+     "root": 8,
+     "quality": "major"
+    },
+    {
+     "root": 10,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "iii VI ii V",
+   "chords": [
+    {
+     "root": 4,
+     "quality": "minor"
+    },
+    {
+     "root": 9,
+     "quality": "major"
+    },
+    {
+     "root": 2,
+     "quality": "minor"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I IV ii V",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 2,
+     "quality": "minor"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "vi bVI bVII I",
+   "chords": [
+    {
+     "root": 9,
+     "quality": "minor"
+    },
+    {
+     "root": 8,
+     "quality": "major"
+    },
+    {
+     "root": 10,
+     "quality": "major"
+    },
+    {
+     "root": 0,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I V iii vi",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    },
+    {
+     "root": 4,
+     "quality": "minor"
+    },
+    {
+     "root": 9,
+     "quality": "minor"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "IV I ii V",
+   "chords": [
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 2,
+     "quality": "minor"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  },
+  {
+   "mode": "major",
+   "source": "I bIII bVI bVII",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 3,
+     "quality": "major"
+    },
+    {
+     "root": 8,
+     "quality": "major"
+    },
+    {
+     "root": 10,
+     "quality": "major"
+    }
+   ],
+   "weight": 3
+  }
+ ],
+ "section_progressions": {
+  "verse": {
+   "mode": "major",
+   "source": "Ebmaj^9 Cm^7 Abmaj^7 Bb^{13}",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major9"
+    },
+    {
+     "root": 9,
+     "quality": "minor7"
+    },
+    {
+     "root": 5,
+     "quality": "major7"
+    },
+    {
+     "root": 7,
+     "quality": "dominant9"
+    }
+   ],
+   "weight": 4
+  },
+  "pre_chorus": {
+   "mode": "major",
+   "source": "Fm^7 Gm^7 Abmaj^7 Bb^{sus4}",
+   "chords": [
+    {
+     "root": 2,
+     "quality": "minor7"
+    },
+    {
+     "root": 4,
+     "quality": "minor7"
+    },
+    {
+     "root": 5,
+     "quality": "major7"
+    },
+    {
+     "root": 7,
+     "quality": "sus4"
+    }
+   ],
+   "weight": 4
+  },
+  "chorus": {
+   "mode": "major",
+   "source": "Eb Bb/D Cm^7 Ab Bb",
+   "chords": [
+    {
+     "root": 0,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    },
+    {
+     "root": 9,
+     "quality": "minor7"
+    },
+    {
+     "root": 5,
+     "quality": "major"
+    },
+    {
+     "root": 7,
+     "quality": "major"
+    }
+   ],
+   "weight": 4
+  },
+  "bridge": {
+   "mode": "major",
+   "source": "Bmaj^7 Bbm^7 Abmaj^7 Bb^{7(b9)}",
+   "chords": [
+    {
+     "root": 8,
+     "quality": "major7"
+    },
+    {
+     "root": 7,
+     "quality": "minor7"
+    },
+    {
+     "root": 5,
+     "quality": "major7"
+    },
+    {
+     "root": 7,
+     "quality": "dominant7"
+    }
+   ],
+   "weight": 4
+  }
+ },
+ "section_forms": [
+  {
+   "weight": 3,
+   "sections": [
+    [
+     "intro",
+     1,
+     0.35
+    ],
+    [
+     "verse",
+     2,
+     0.55
+    ],
+    [
+     "chorus",
+     2,
+     0.85
+    ],
+    [
+     "verse",
+     2,
+     0.6
+    ],
+    [
+     "chorus",
+     2,
+     0.9
+    ],
+    [
+     "outro",
+     1,
+     0.4
+    ]
+   ]
+  },
+  {
+   "weight": 2,
+   "sections": [
+    [
+     "intro",
+     1,
+     0.3
+    ],
+    [
+     "verse",
+     2,
+     0.5
+    ],
+    [
+     "pre_chorus",
+     1,
+     0.7
+    ],
+    [
+     "chorus",
+     2,
+     0.9
+    ],
+    [
+     "bridge",
+     1,
+     0.6
+    ],
+    [
+     "chorus",
+     2,
+     0.95
+    ],
+    [
+     "outro",
+     1,
+     0.35
+    ]
+   ]
+  },
+  {
+   "weight": 1,
+   "sections": [
+    [
+     "verse",
+     2,
+     0.55
+    ],
+    [
+     "chorus",
+     2,
+     0.85
+    ],
+    [
+     "verse",
+     2,
+     0.6
+    ],
+    [
+     "bridge",
+     1,
+     0.5
+    ],
+    [
+     "chorus",
+     2,
+     0.9
+    ]
+   ]
+  }
+ ],
+ "harmonic_rhythm": [
+  {
+   "beats_per_chord": 4,
+   "weight": 4
+  },
+  {
+   "beats_per_chord": 2,
+   "weight": 1
+  },
+  {
+   "beats_per_chord": 8,
+   "weight": 1
+  }
+ ],
+ "drums": {
+  "patterns": [
+   {
+    "name": "bb_a",
+    "kick": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.15,
+     0.0,
+     1.0,
+     0.0,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "snare": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hat": [
+     1.0,
+     0.0,
+     1.0,
+     0.0,
+     1.0,
+     0.0,
+     1.0,
+     0.0,
+     1.0,
+     0.0,
+     1.0,
+     0.0,
+     1.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "open_hat": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5,
+     0.0
+    ],
+    "family": "boom_bap"
+   },
+   {
+    "name": "bb_b",
+    "kick": [
+     1.0,
+     0.0,
+     0.0,
+     0.15,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "snare": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.15,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hat": [
+     1.0,
+     0.0,
+     1.0,
+     0.0,
+     1.0,
+     0.0,
+     1.0,
+     0.5,
+     1.0,
+     0.0,
+     1.0,
+     0.0,
+     1.0,
+     0.0,
+     1.0,
+     0.5
+    ],
+    "open_hat": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "family": "boom_bap"
+   },
+   {
+    "name": "house_a",
+    "kick": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "snare": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hat": [
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    "open_hat": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5,
+     0.0
+    ],
+    "family": "four_on_floor"
+   },
+   {
+    "name": "house_b",
+    "kick": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.15
+    ],
+    "snare": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.15,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hat": [
+     1.0,
+     0.5,
+     1.0,
+     0.5,
+     1.0,
+     0.5,
+     1.0,
+     0.5,
+     1.0,
+     0.5,
+     1.0,
+     0.5,
+     1.0,
+     0.5,
+     1.0,
+     0.5
+    ],
+    "open_hat": [
+     0.0,
+     0.0,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.5,
+     0.0
+    ],
+    "family": "four_on_floor"
+   }
+  ],
+  "fill_every_bars": 4,
+  "variation": 0.25
+ },
+ "bass": {
+  "patterns": [
+   {
+    "name": "root_whole",
+    "min_energy": 0.0,
+    "hits": [
+     [
+      0,
+      4,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "name": "root_fifth",
+    "min_energy": 0.3,
+    "hits": [
+     [
+      0,
+      2,
+      0,
+      0
+     ],
+     [
+      2,
+      2,
+      2,
+      0
+     ]
+    ]
+   },
+   {
+    "name": "pulse_8ths",
+    "min_energy": 0.6,
+    "hits": [
+     [
+      0.0,
+      0.5,
+      0,
+      0
+     ],
+     [
+      0.5,
+      0.5,
+      0,
+      0
+     ],
+     [
+      1.0,
+      0.5,
+      0,
+      0
+     ],
+     [
+      1.5,
+      0.5,
+      0,
+      0
+     ],
+     [
+      2.0,
+      0.5,
+      0,
+      0
+     ],
+     [
+      2.5,
+      0.5,
+      0,
+      0
+     ],
+     [
+      3.0,
+      0.5,
+      0,
+      0
+     ],
+     [
+      3.5,
+      0.5,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "name": "syncopated",
+    "min_energy": 0.45,
+    "hits": [
+     [
+      0,
+      1.5,
+      0,
+      0
+     ],
+     [
+      1.5,
+      0.5,
+      0,
+      0
+     ],
+     [
+      2.5,
+      1,
+      2,
+      0
+     ],
+     [
+      3.5,
+      0.5,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "name": "walk",
+    "min_energy": 0.4,
+    "hits": [
+     [
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      0
+     ],
+     [
+      2,
+      1,
+      2,
+      0
+     ],
+     [
+      3,
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "name": "808_slide",
+    "min_energy": 0.35,
+    "hits": [
+     [
+      0,
+      2.5,
+      0,
+      0
+     ],
+     [
+      2.75,
+      1.25,
+      0,
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "comp": {
+  "rhythms": [
+   {
+    "name": "held",
+    "min_energy": 0.0,
+    "hits": [
+     [
+      0,
+      4
+     ]
+    ]
+   },
+   {
+    "name": "halves",
+    "min_energy": 0.3,
+    "hits": [
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ]
+   },
+   {
+    "name": "quarters",
+    "min_energy": 0.55,
+    "hits": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   {
+    "name": "charleston",
+    "min_energy": 0.4,
+    "hits": [
+     [
+      0,
+      1.5
+     ],
+     [
+      1.5,
+      2.5
+     ]
+    ]
+   },
+   {
+    "name": "offbeat",
+    "min_energy": 0.5,
+    "hits": [
+     [
+      0.5,
+      0.5
+     ],
+     [
+      1.5,
+      0.5
+     ],
+     [
+      2.5,
+      0.5
+     ],
+     [
+      3.5,
+      0.5
+     ]
+    ]
+   },
+   {
+    "name": "push",
+    "min_energy": 0.45,
+    "hits": [
+     [
+      0,
+      1
+     ],
+     [
+      1.5,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "arp": {
+  "shapes": [
+   {
+    "name": "up",
+    "order": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "name": "down",
+    "order": [
+     3,
+     2,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "updown",
+    "order": [
+     0,
+     1,
+     2,
+     3,
+     2,
+     1
+    ]
+   },
+   {
+    "name": "broken",
+    "order": [
+     0,
+     2,
+     1,
+     3
+    ]
+   },
+   {
+    "name": "pinky",
+    "order": [
+     0,
+     3,
+     1,
+     3,
+     2,
+     3
+    ]
+   }
+  ],
+  "step_beats": [
+   0.25,
+   0.5
+  ]
+ },
+ "melody": {
+  "rhythm_cells": [
+   [
+    1,
+    1
+   ],
+   [
+    0.5,
+    0.5,
+    1
+   ],
+   [
+    1.5,
+    0.5
+   ],
+   [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   [
+    0.75,
+    0.25,
+    1
+   ],
+   [
+    2
+   ],
+   [
+    1,
+    0.5,
+    0.5
+   ],
+   [
+    0.25,
+    0.25,
+    0.5,
+    1
+   ]
+  ],
+  "step_bias": 0.72,
+  "chord_tone_on_strong": 0.8,
+  "rest_prob": {
+   "low_energy": 0.35,
+   "high_energy": 0.1
+  },
+  "motif_bars": 2
+ },
+ "patches": {
+  "melody": 73,
+  "lead": 73,
+  "bass": 34,
+  "sub_bass": 33,
+  "drums": 0,
+  "pad": 4,
+  "harmony": 4,
+  "piano": 0,
+  "rhodes": 4,
+  "strings": 48,
+  "brass": 61,
+  "guitar": 27,
+  "arpeggio": 81,
+  "counter_melody": 73,
+  "fx": 99,
+  "texture": 92,
+  "percussion": 0,
+  "synth": 81,
+  "organ": 19,
+  "choir": 52,
+  "harp": 46,
+  "flute": 73,
+  "saxophone": 65,
+  "arp": 0,
+  "chords": 0
+ }
+}
